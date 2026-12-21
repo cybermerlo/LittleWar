@@ -1,0 +1,9 @@
+.git
+node_modules
+dist
+tests/out
+.claude
+.agents
+*.log
+.env
+.env.*
