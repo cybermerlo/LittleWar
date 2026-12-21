@@ -30,11 +30,11 @@ A multiplayer 3D browser game built with Three.js. Players fly around a small pl
 
 - **Frontend**: Three.js (vanilla JS) + Vite bundler
 - **Backend / Multiplayer**: Node.js + Socket.IO (WebSocket con fallback polling)
-- **Deployment**: GitHub → Railway (Railway pulls from the GitHub repo and deploys automatically)
+- **Deployment**: GitHub → Coolify sul server dello studio (deploy automatico a ogni push su `main`), https://littlewar.monastero.org
 
 ## Deployment
 
-Railway is configured to watch the GitHub repository and auto-deploy on push. The server must listen on the port provided by `process.env.PORT`.
+Coolify costruisce l'immagine dal `Dockerfile` (`node:22-alpine`, utente `node`, controllo di salute su `/`) a ogni push su `main`. Il tag segue l'ultima Node 22 e Coolify fa `build --pull`: per le correzioni di sicurezza di Node basta un redeploy. Il server deve ascoltare sulla porta di `process.env.PORT` (3000). Nell'immagine finiscono solo `server/`, `shared/`, `public/` e `dist/`: se il server comincia a leggere un'altra cartella, va aggiunta al `Dockerfile`. `nixpacks.toml` resta solo come riserva, se si tornasse a Nixpacks.
 - Nota: Per lanciare test: npm run dev
 
 ## Three.js Skills
